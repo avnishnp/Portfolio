@@ -1,11 +1,21 @@
 "use client";
 
-import React from "react";
-import { FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import React, { useState } from "react";
+import { Check, Copy, FileText, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { Reveal } from "@/components/common/Section";
 import { profile } from "@/data/profile";
 
 const ContactSection = () => {
+  const [copied, setCopied] = useState(false);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${profile.email}`;
+    }
+  };
   const links = [
     { label: "LinkedIn", href: profile.linkedin, icon: Linkedin },
     { label: "GitHub", href: profile.github, icon: Github },
@@ -26,15 +36,21 @@ const ContactSection = () => {
                 Let&apos;s build robots that understand the world.
               </h2>
               <p className="mt-4 max-w-xl text-subtle md:text-lg">
-                Open to conversations about perception, SLAM, robot learning and surgical robotics.
+                Open to conversations about SLAM, perception, robot learning and surgical robotics — recruiters and collaborators welcome.
               </p>
 
-              <a
-                href={`mailto:${profile.email}`}
-                className="mt-8 inline-flex items-center gap-3 font-display text-xl md:text-2xl text-signal hover:underline underline-offset-4 break-all"
-              >
-                <Mail className="h-6 w-6 flex-shrink-0" /> {profile.email}
-              </a>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center gap-3 font-display text-xl md:text-2xl text-signal hover:underline underline-offset-4 break-all"
+                >
+                  <Mail className="h-6 w-6 flex-shrink-0" /> {profile.email}
+                </a>
+                <button type="button" onClick={copyEmail} className="btn-ghost px-3 py-1.5 text-xs" aria-live="polite">
+                  {copied ? <Check className="h-3.5 w-3.5 text-signal" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? "Copied" : "Copy"}
+                </button>
+              </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 {links.map(({ label, href, icon: Icon }) => (

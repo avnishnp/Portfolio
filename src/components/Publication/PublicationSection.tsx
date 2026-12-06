@@ -33,6 +33,7 @@ const PublicationsSection = () => {
                 <div className="flex items-center gap-2 font-mono text-xs">
                   <span className="rounded bg-signal/10 px-2 py-0.5 text-signal">{pub.venue}</span>
                   <span className="text-subtle">{pub.year}</span>
+                  {i === 0 && <span className="ml-auto rounded-full border border-warn/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-warn">Latest</span>}
                 </div>
                 <h3 className="mt-4 font-display text-lg md:text-xl font-semibold leading-snug">{pub.title}</h3>
                 <p className="mt-2 text-sm text-subtle">

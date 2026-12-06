@@ -19,9 +19,14 @@ const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('');
+  const progressRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 10);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -50,6 +55,11 @@ const Navbar = () => {
         scrolled || isMenuOpen ? 'border-b border-edge bg-void/80 backdrop-blur-lg' : 'border-b border-transparent'
       }`}
     >
+      <div
+        ref={progressRef}
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-signal/40 via-signal to-signal/40"
+      />
       <div className="container-custom flex h-16 items-center justify-between">
         <a href="#home" className="flex items-center gap-2 font-mono text-sm font-medium">
           <span className="flex h-7 w-7 items-center justify-center rounded-md border border-signal/60 text-signal text-xs">

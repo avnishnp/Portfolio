@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, FileText, Github, Linkedin } from 'lucide-react';
 import SlamCanvas from './SlamCanvas';
-import { profile, stats } from '@/data/profile';
+import { atAGlance, profile, stats } from '@/data/profile';
 
 const RotatingRole = () => {
   const [index, setIndex] = useState(0);
@@ -47,7 +47,7 @@ const HeroSection = () => {
               {profile.role} · {profile.location}
             </p>
 
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.02]">
+            <h1 className="text-gradient font-display text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05] pb-1">
               {profile.name}
             </h1>
 
@@ -59,12 +59,26 @@ const HeroSection = () => {
 
             <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-subtle">{profile.tagline}</p>
 
+            <dl className="mt-7 max-w-xl overflow-hidden rounded-xl border border-edge bg-panel/70 backdrop-blur">
+              <div className="flex items-center gap-2 border-b border-edge px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-signal">
+                <span className="h-1.5 w-1.5 rounded-full bg-signal" /> At a glance
+              </div>
+              <div className="divide-y divide-edge/70">
+                {atAGlance.map(item => (
+                  <div key={item.label} className="grid grid-cols-[92px_1fr] gap-3 px-4 py-2 text-sm">
+                    <dt className="text-xs font-medium uppercase leading-5 tracking-wider text-subtle">{item.label}</dt>
+                    <dd className="text-ink">{item.value}</dd>
+                  </div>
+                ))}
+              </div>
+            </dl>
+
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="#experience" className="btn-primary">
                 Explore my work <ArrowRight className="h-4 w-4" />
               </a>
               <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                <FileText className="h-4 w-4" /> Resume
+                <FileText className="h-4 w-4" /> Download resume
               </a>
               <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-ghost px-3" aria-label="GitHub">
                 <Github className="h-4 w-4" />
@@ -102,9 +116,9 @@ const HeroSection = () => {
 
         <dl className="mt-16 md:mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-edge bg-edge lg:grid-cols-4">
           {stats.map(stat => (
-            <div key={stat.label} className="bg-panel p-5 md:p-6">
+            <div key={stat.label} className="group bg-panel p-5 md:p-6 transition-colors hover:bg-signal/[0.04]">
               <dt className="sr-only">{stat.label}</dt>
-              <dd className="font-display text-3xl md:text-4xl font-semibold text-ink">{stat.value}</dd>
+              <dd className="font-display text-3xl md:text-4xl font-semibold text-ink transition-colors group-hover:text-signal">{stat.value}</dd>
               <dd className="mt-1 text-sm text-subtle">{stat.label}</dd>
             </div>
           ))}

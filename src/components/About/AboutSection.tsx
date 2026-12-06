@@ -29,15 +29,15 @@ const AboutSection = () => {
           <div>
             <Reveal className="space-y-4 text-base md:text-lg leading-relaxed text-subtle">
               <p>
-                I&apos;m a <span className="text-ink">Robotics Software Engineer at Medtronic</span>, where I build
-                perception and state estimation for the Hugo surgical robot — dense SLAM on endoscopic video,
-                kinematics-aware instrument tracking, digital twins for collision avoidance, and VLA and RL policies
-                trained in NVIDIA Isaac Lab.
+                I&apos;m a <span className="text-ink">Robotics Research Engineer at Medtronic</span>, where I build
+                SLAM, perception and robot learning for the Hugo surgical robot — dense SLAM on endoscopic video,
+                kinematics-aware pose graphs for instrument tracking, SDF-based digital twins for collision avoidance,
+                and π0.5 / GR00T VLA, imitation and RL policies trained in NVIDIA Isaac Lab with cuRobo motion planning.
               </p>
               <p>
                 As a <span className="text-ink">Visiting Researcher at CMU&apos;s AirLab</span>, I worked on
-                multi-spectral odometry for aerial robots that stays accurate through smoke and darkness, and LiDAR-inertial SLAM on the
-                Unitree G1 humanoid. I hold an M.S. in Robotics (Computer Vision) from Northeastern and have published
+                multi-spectral visual-inertial odometry that stays accurate through smoke and darkness,
+                and LiDAR-inertial SLAM on the Unitree G1 humanoid. I hold an M.S. in Robotics (Computer Vision) from Northeastern and have published
                 at CVPR.
               </p>
             </Reveal>

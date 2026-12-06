@@ -2,6 +2,7 @@ import React from 'react'
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'
+import Spotlight from '@/components/Spotlight'
 import './globals.css'
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans' })
@@ -9,11 +10,11 @@ const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-display' }
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' })
 
 export const metadata: Metadata = {
-  title: 'Avnish Patel | Robotics Software Engineer',
+  title: 'Avnish Patel | Robotics Research Engineer',
   description:
-    'Robotics Software Engineer building SLAM, state estimation, 3D perception and robot learning systems for surgical and field robots.',
+    'Robotics Research Engineer at Medtronic (and former CMU AirLab visiting researcher) building SLAM, state estimation, 3D perception and robot learning (VLA + RL) systems for surgical and field robots.',
   openGraph: {
-    title: 'Avnish Patel | Robotics Software Engineer',
+    title: 'Avnish Patel | Robotics Research Engineer',
     description: 'SLAM, state estimation, 3D perception and robot learning for surgical and field robots.',
     type: 'website',
   },
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-sans min-h-screen flex flex-col">
         <ThemeProvider>
+          <Spotlight />
           <main className="flex-grow">{children}</main>
         </ThemeProvider>
       </body>
