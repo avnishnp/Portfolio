@@ -1,7 +1,6 @@
 "use client"
 
 import React from 'react';
-import ViewCounter from '@/components/ViewCounter';
 import { profile } from '@/data/profile';
 
 const Footer = () => {
@@ -13,7 +12,11 @@ const Footer = () => {
         <p>
           © {currentYear} {profile.name} · Built with Next.js
         </p>
-        <ViewCounter />
+        <div className="flex items-center gap-4">
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-signal transition-colors">LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="hover:text-signal transition-colors">GitHub</a>
+          <a href={`mailto:${profile.email}`} className="hover:text-signal transition-colors">Email</a>
+        </div>
       </div>
     </footer>
   );

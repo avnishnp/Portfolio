@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono, Space_Grotesk } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import Spotlight from '@/components/Spotlight'
+import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans' })
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Spotlight />
           <main className="flex-grow">{children}</main>
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )
